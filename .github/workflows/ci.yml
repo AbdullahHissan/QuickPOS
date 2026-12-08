@@ -26,14 +26,17 @@ jobs:
       - name: Check PHP version
         run: php --version
 
-      - name: Check PHP syntax
+           - name: Check PHP syntax
         shell: bash
         run: |
           mapfile -t files < <(find . -type f -name '*.php' -not -path './.git/*')
+
           if [ ${#files[@]} -eq 0 ]; then
-            echo "No PHP files found. PHP setup check completed."
-          else
-            for file in "${files[@]}"; do
-              php -l "$file" || exit 1
-            done
+            echo "::error::No PHP source files found"
+            exit 1
           fi
+
+          for file in "${files[@]}"; do
+            echo "Checking syntax: $file"
+            php -l "$file" || exit 1
+          done
