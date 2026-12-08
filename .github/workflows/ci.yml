@@ -26,7 +26,7 @@ jobs:
       - name: Check PHP version
         run: php --version
 
-           - name: Check PHP syntax
+      - name: Check PHP syntax
         shell: bash
         run: |
           mapfile -t files < <(find . -type f -name '*.php' -not -path './.git/*')
