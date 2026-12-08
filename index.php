@@ -63,16 +63,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </header>
 
 <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="container hero-grid">
 
             <div class="hero-content">
                 <div class="eyebrow">
-                    <span class="status-dot"></span>
+                    <span class="status-dot" aria-hidden="true"></span>
                     SMARTER BUSINESS STARTS HERE
                 </div>
 
-                <h1>
+                <h1 id="hero-title">
                     Run your business.<br>
                     Not your <span>headaches.</span>
                 </h1>
@@ -83,12 +83,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#pricing" class="btn">Get Started Free <span>↗</span></a>
-                    <a href="#features" class="btn btn-outline">Explore Features <span>→</span></a>
+                    <a href="#pricing" class="btn">Get Started Free <span aria-hidden="true">↗</span></a>
+                    <a href="#features" class="btn btn-outline">Explore Features <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="hero-proof">
-                    <div class="avatar-stack">
+                    <div class="avatar-stack" aria-hidden="true">
                         <span>A</span>
                         <span>M</span>
                         <span>S</span>
@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
             </div>
 
-            <div class="dashboard-wrap">
+            <div class="dashboard-wrap" role="img" aria-label="QuickPOS dashboard preview showing sales, orders, and performance">
                 <div class="dashboard-glow"></div>
 
                 <div class="dashboard">
