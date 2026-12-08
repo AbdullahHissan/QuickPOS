@@ -328,37 +328,61 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </p>
 
             <div class="product-grid" id="productGrid">
-                <article class="product-card" data-product-name="Smartphone">
+                <article
+                    class="product-card"
+                    data-product-name="Smartphone"
+                    data-product-category="Electronics"
+                    data-product-description="Powerful smartphone with a vibrant display and ample storage for everyday use."
+                >
                     <div class="product-icon">📱</div>
                     <h3>Smartphone</h3>
-                    <p>Electronics</p>
+                    <p class="product-category">Electronics</p>
                     <div class="product-details">
                         <span>Price</span>
                         <strong>Rs. 45,000</strong>
                     </div>
                     <span class="stock-status">Available</span>
+                    <button type="button" class="btn btn-product-details" aria-label="View details for Smartphone">
+                        View Details
+                    </button>
                 </article>
 
-                <article class="product-card" data-product-name="Wireless Headphones">
+                <article
+                    class="product-card"
+                    data-product-name="Wireless Headphones"
+                    data-product-category="Accessories"
+                    data-product-description="Wireless over-ear headphones with clear sound and comfortable cushioning."
+                >
                     <div class="product-icon">🎧</div>
                     <h3>Wireless Headphones</h3>
-                    <p>Accessories</p>
+                    <p class="product-category">Accessories</p>
                     <div class="product-details">
                         <span>Price</span>
                         <strong>Rs. 5,000</strong>
                     </div>
                     <span class="stock-status">Available</span>
+                    <button type="button" class="btn btn-product-details" aria-label="View details for Wireless Headphones">
+                        View Details
+                    </button>
                 </article>
 
-                <article class="product-card" data-product-name="Smart Watch">
+                <article
+                    class="product-card"
+                    data-product-name="Smart Watch"
+                    data-product-category="Wearables"
+                    data-product-description="Smart watch with fitness tracking and notifications to keep you connected."
+                >
                     <div class="product-icon">⌚</div>
                     <h3>Smart Watch</h3>
-                    <p>Wearables</p>
+                    <p class="product-category">Wearables</p>
                     <div class="product-details">
                         <span>Price</span>
                         <strong>Rs. 8,500</strong>
                     </div>
                     <span class="stock-status">Available</span>
+                    <button type="button" class="btn btn-product-details" aria-label="View details for Smart Watch">
+                        View Details
+                    </button>
                 </article>
             </div>
 
@@ -370,6 +394,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     Show All Products
                 </button>
             </div>
+
+            <dialog class="product-detail-dialog" id="productDetailsDialog" aria-labelledby="productDetailsTitle">
+                <div class="product-detail-content">
+                    <button type="button" class="product-detail-close" id="closeProductDetails" aria-label="Close product details">
+                        &times;
+                    </button>
+                    <div class="product-detail-icon" id="productDetailsIcon" aria-hidden="true"></div>
+                    <p class="product-detail-category" id="productDetailsCategory"></p>
+                    <h3 id="productDetailsTitle"></h3>
+                    <p class="product-detail-description" id="productDetailsDescription"></p>
+                    <dl class="product-detail-facts">
+                        <div>
+                            <dt>Price</dt>
+                            <dd id="productDetailsPrice"></dd>
+                        </div>
+                        <div>
+                            <dt>Availability</dt>
+                            <dd id="productDetailsAvailability"></dd>
+                        </div>
+                    </dl>
+                </div>
+            </dialog>
         </div>
     </section>
 
@@ -565,6 +611,38 @@ document.addEventListener("DOMContentLoaded", function () {
     const noProductsMessage = document.getElementById("noProductsMessage");
     const clearButton = document.getElementById("clearProductSearch");
     const resetButton = document.getElementById("resetProductSearch");
+    const detailsDialog = document.getElementById("productDetailsDialog");
+    const closeDetailsButton = document.getElementById("closeProductDetails");
+    const detailsIcon = document.getElementById("productDetailsIcon");
+    const detailsCategory = document.getElementById("productDetailsCategory");
+    const detailsTitle = document.getElementById("productDetailsTitle");
+    const detailsDescription = document.getElementById("productDetailsDescription");
+    const detailsPrice = document.getElementById("productDetailsPrice");
+    const detailsAvailability = document.getElementById("productDetailsAvailability");
+
+    productCards.forEach(function (card) {
+        const detailsButton = card.querySelector(".btn-product-details");
+
+        detailsButton.addEventListener("click", function () {
+            detailsIcon.textContent = card.querySelector(".product-icon").textContent;
+            detailsCategory.textContent = card.dataset.productCategory;
+            detailsTitle.textContent = card.querySelector("h3").textContent;
+            detailsDescription.textContent = card.dataset.productDescription;
+            detailsPrice.textContent = card.querySelector(".product-details strong").textContent;
+            detailsAvailability.textContent = card.querySelector(".stock-status").textContent;
+            detailsDialog.showModal();
+        });
+    });
+
+    closeDetailsButton.addEventListener("click", function () {
+        detailsDialog.close();
+    });
+
+    detailsDialog.addEventListener("click", function (event) {
+        if (event.target === detailsDialog) {
+            detailsDialog.close();
+        }
+    });
 
     function filterProducts() {
         const searchTerm = searchInput.value.trim().toLowerCase();
