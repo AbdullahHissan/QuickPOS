@@ -14,6 +14,7 @@ QuickPOS is a responsive website designed to present a point-of-sale system. It 
 - Hero section and dashboard preview
 - Features and benefits sections
 - Pricing section
+- Product details dialog with category, description, price, and availability
 - Contact form with Name, Email, and Message fields
 - PHP server-side form validation
 - Email format validation
@@ -42,6 +43,13 @@ QuickPOS is a responsive website designed to present a point-of-sale system. It 
    `http://localhost:8000`
 
 Keep the terminal running while using the website.
+
+## Product Details Testing
+
+1. Open the Products section and select **View Details** on a product.
+2. Verify the dialog shows the selected product's category, description, price, and availability.
+3. Close the dialog with its close button, by selecting outside it, or by pressing Escape.
+4. Search for a product and confirm its details button still opens the matching product.
 
 ## Contact Form Testing
 
