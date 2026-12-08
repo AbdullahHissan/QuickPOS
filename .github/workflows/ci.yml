@@ -1,0 +1,39 @@
+name: QuickPOS CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'bugfix/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Check PHP version
+        run: php --version
+
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          mapfile -t files < <(find . -type f -name '*.php' -not -path './.git/*')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No PHP files found. PHP setup check completed."
+          else
+            for file in "${files[@]}"; do
+              php -l "$file" || exit 1
+            done
+          fi
