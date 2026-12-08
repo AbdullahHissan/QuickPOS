@@ -45,6 +45,14 @@ QuickPOS is a responsive website designed to present a point-of-sale system. It 
 
 Keep the terminal running while using the website.
 
+## Hero Section Testing
+
+1. Open the website at `http://localhost:8000`.
+2. Confirm the Hero section displays the QuickPOS headline, description, and primary actions.
+3. Select **Get Started Free** and confirm the page navigates to the Pricing section.
+4. Select **Explore Features** and confirm the page navigates to the Features section.
+5. Resize the browser or open the page on mobile to verify the Hero content stacks above the dashboard preview.
+
 ## Product Details Testing
 
 1. Open the Products section and select **View Details** on a product.
