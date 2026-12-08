@@ -39,3 +39,6 @@ jobs:
             echo "::error::No PHP source files found"
             exit 1
           fi
+
+      - name: Run contact form tests
+        run: php tests/contact_form_test.php

@@ -1,5 +1,6 @@
-
 <?php
+require_once __DIR__ . "/contact_validation.php";
+
 $name = "";
 $email = "";
 $message = "";
@@ -11,19 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
     $message = trim($_POST["message"] ?? "");
 
-    if ($name === "") {
-        $errors["name"] = "Please enter your name.";
-    }
-
-    if ($email === "") {
-        $errors["email"] = "Please enter your email.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors["email"] = "Please enter a valid email address.";
-    }
-
-    if ($message === "") {
-        $errors["message"] = "Please enter a message.";
-    }
+    $errors = validateContactForm($name, $email, $message);
 
     if (empty($errors)) {
         $success = true;
