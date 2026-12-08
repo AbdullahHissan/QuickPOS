@@ -295,6 +295,53 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
     </section>
 
+
+<section class="section available-products" id="products">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">OUR INVENTORY</span>
+            <h2>View Available Products</h2>
+            <p>Explore products currently listed in our sample inventory.</p>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <div class="product-icon">📱</div>
+                <h3>Smartphone</h3>
+                <p>Electronics</p>
+                <div class="product-details">
+                    <span>Price</span>
+                    <strong>Rs. 45,000</strong>
+                </div>
+                <span class="stock-status">Available</span>
+            </article>
+
+            <article class="product-card">
+                <div class="product-icon">🎧</div>
+                <h3>Wireless Headphones</h3>
+                <p>Accessories</p>
+                <div class="product-details">
+                    <span>Price</span>
+                    <strong>Rs. 5,000</strong>
+                </div>
+                <span class="stock-status">Available</span>
+            </article>
+
+            <article class="product-card">
+                <div class="product-icon">⌚</div>
+                <h3>Smart Watch</h3>
+                <p>Wearables</p>
+                <div class="product-details">
+                    <span>Price</span>
+                    <strong>Rs. 8,500</strong>
+                </div>
+                <span class="stock-status">Available</span>
+            </article>
+        </div>
+    </div>
+</section>
+s
+
     <section class="section pricing-section" id="pricing">
         <div class="container">
             <div class="section-heading">
