@@ -14,6 +14,7 @@ QuickPOS is a responsive website designed to present a point-of-sale system. It 
 - Hero section and dashboard preview
 - Features and benefits sections
 - Pricing section
+- Product search by name
 - Product details dialog with category, description, price, and availability
 - Contact form with Name, Email, and Message fields
 - PHP server-side form validation
