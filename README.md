@@ -59,3 +59,19 @@ The contact form simulates a successful submission. It does not store form data 
 
 ## Developer
 QuickPOS Project — PHP Contact Form and Responsive Website
+
+
+## Project Setup
+
+QuickPOS is a Point of Sale system developed as a semester project.
+
+### Version Control
+
+This project uses Git and GitHub for version control and Jira for task tracking.
+
+### Running the Project
+
+Run the project using the local PHP server:
+
+```bash
+php -S localhost:8000
