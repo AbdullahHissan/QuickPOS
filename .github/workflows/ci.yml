@@ -1,4 +1,4 @@
-name: QuickPOS CI
+﻿name: QuickPOS CI
 
 on:
   push:
@@ -13,7 +13,6 @@ on:
 jobs:
   php-check:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,14 +28,14 @@ jobs:
       - name: Check PHP syntax
         shell: bash
         run: |
-          mapfile -t files < <(find . -type f -name '*.php' -not -path './.git/*')
+          count=0
+          while IFS= read -r -d '' file; do
+            count=$((count + 1))
+            echo "Checking syntax: $file"
+            php -l "$file" || exit 1
+          done < <(find . -type f -name '*.php' -not -path './.git/*' -print0)
 
-          if [ ${#files[@]} -eq 0 ]; then
+          if [ "$count" -eq 0 ]; then
             echo "::error::No PHP source files found"
             exit 1
           fi
-
-          for file in "${files[@]}"; do
-            echo "Checking syntax: $file"
-            php -l "$file" || exit 1
-          done
