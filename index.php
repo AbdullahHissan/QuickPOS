@@ -53,6 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <nav class="nav-links">
             <a href="#features">Features</a>
+            <a href="#products">Products</a>
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -215,7 +216,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div class="feature-icon icon-purple">▤</div>
                     <h3>Smart Inventory</h3>
                     <p>Keep track of your products, monitor stock levels and know when it's time to restock.</p>
-                    <a href="#pricing">Explore feature <span>→</span></a>
+                    <a href="#products">Explore products <span>→</span></a>
                 </article>
 
                 <article class="feature-card">
@@ -229,7 +230,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div class="feature-icon icon-blue">♙</div>
                     <h3>Customer Management</h3>
                     <p>Keep customer information organized and build stronger customer relationships.</p>
-                    <a href="#pricing">Explore feature <span>→</span></a>
+                    <a href="#contact">Explore feature <span>→</span></a>
                 </article>
 
                 <article class="feature-card">
@@ -295,52 +296,82 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
     </section>
 
+    <!-- Available Products with Search -->
+    <section class="section available-products" id="products">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-tag">OUR INVENTORY</span>
+                <h2>View Available Products</h2>
+                <p>Search our sample inventory to find the product you need.</p>
+            </div>
 
-<section class="section available-products" id="products">
-    <div class="container">
-        <div class="section-heading">
-            <span class="section-tag">OUR INVENTORY</span>
-            <h2>View Available Products</h2>
-            <p>Explore products currently listed in our sample inventory.</p>
+            <div class="product-search">
+                <label for="productSearch">Search products</label>
+                <div class="search-input-wrap">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Enter a product name..."
+                        autocomplete="off"
+                        aria-label="Search products by name"
+                    >
+                    <button type="button" id="clearProductSearch" class="clear-search" hidden>
+                        Clear
+                    </button>
+                </div>
+                <p class="search-hint">Try Smartphone, Headphones or Watch.</p>
+            </div>
+
+            <p id="productResults" class="product-results" aria-live="polite">
+                Showing 3 products
+            </p>
+
+            <div class="product-grid" id="productGrid">
+                <article class="product-card" data-product-name="Smartphone">
+                    <div class="product-icon">📱</div>
+                    <h3>Smartphone</h3>
+                    <p>Electronics</p>
+                    <div class="product-details">
+                        <span>Price</span>
+                        <strong>Rs. 45,000</strong>
+                    </div>
+                    <span class="stock-status">Available</span>
+                </article>
+
+                <article class="product-card" data-product-name="Wireless Headphones">
+                    <div class="product-icon">🎧</div>
+                    <h3>Wireless Headphones</h3>
+                    <p>Accessories</p>
+                    <div class="product-details">
+                        <span>Price</span>
+                        <strong>Rs. 5,000</strong>
+                    </div>
+                    <span class="stock-status">Available</span>
+                </article>
+
+                <article class="product-card" data-product-name="Smart Watch">
+                    <div class="product-icon">⌚</div>
+                    <h3>Smart Watch</h3>
+                    <p>Wearables</p>
+                    <div class="product-details">
+                        <span>Price</span>
+                        <strong>Rs. 8,500</strong>
+                    </div>
+                    <span class="stock-status">Available</span>
+                </article>
+            </div>
+
+            <div id="noProductsMessage" class="no-products-message" hidden>
+                <div class="no-products-icon">⌕</div>
+                <h3>No products found</h3>
+                <p>Try another product name or clear your search.</p>
+                <button type="button" id="resetProductSearch" class="btn">
+                    Show All Products
+                </button>
+            </div>
         </div>
-
-        <div class="product-grid">
-            <article class="product-card">
-                <div class="product-icon">📱</div>
-                <h3>Smartphone</h3>
-                <p>Electronics</p>
-                <div class="product-details">
-                    <span>Price</span>
-                    <strong>Rs. 45,000</strong>
-                </div>
-                <span class="stock-status">Available</span>
-            </article>
-
-            <article class="product-card">
-                <div class="product-icon">🎧</div>
-                <h3>Wireless Headphones</h3>
-                <p>Accessories</p>
-                <div class="product-details">
-                    <span>Price</span>
-                    <strong>Rs. 5,000</strong>
-                </div>
-                <span class="stock-status">Available</span>
-            </article>
-
-            <article class="product-card">
-                <div class="product-icon">⌚</div>
-                <h3>Smart Watch</h3>
-                <p>Wearables</p>
-                <div class="product-details">
-                    <span>Price</span>
-                    <strong>Rs. 8,500</strong>
-                </div>
-                <span class="stock-status">Available</span>
-            </article>
-        </div>
-    </div>
-</section>
-s
+    </section>
 
     <section class="section pricing-section" id="pricing">
         <div class="container">
@@ -507,6 +538,7 @@ s
         <div class="footer-links">
             <strong>Explore</strong>
             <a href="#features">Features</a>
+            <a href="#products">Products</a>
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
         </div>
@@ -524,6 +556,56 @@ s
         <p>Designed for growing businesses.</p>
     </div>
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("productSearch");
+    const productCards = document.querySelectorAll("#productGrid .product-card");
+    const resultsMessage = document.getElementById("productResults");
+    const noProductsMessage = document.getElementById("noProductsMessage");
+    const clearButton = document.getElementById("clearProductSearch");
+    const resetButton = document.getElementById("resetProductSearch");
+
+    function filterProducts() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach(function (card) {
+            const productName = card.dataset.productName.toLowerCase();
+            const matches = productName.includes(searchTerm);
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        resultsMessage.textContent =
+            "Showing " + visibleCount +
+            (visibleCount === 1 ? " product" : " products");
+
+        noProductsMessage.hidden = visibleCount !== 0;
+        clearButton.hidden = searchInput.value.length === 0;
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+
+    clearButton.addEventListener("click", function () {
+        searchInput.value = "";
+        filterProducts();
+        searchInput.focus();
+    });
+
+    resetButton.addEventListener("click", function () {
+        searchInput.value = "";
+        filterProducts();
+        searchInput.focus();
+    });
+
+    filterProducts();
+});
+</script>
 
 </body>
 </html>
